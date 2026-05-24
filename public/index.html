@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caelestia — Pairing Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- FLOATING NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <div class="brand-icon"><i data-lucide="zap"></i></div>
+        <span class="brand-name">Caelestia</span>
+      </div>
+
+      <div class="nav-pills">
+        <a href="https://t.me/andromedaxs" target="_blank" class="nav-pill">
+          <i data-lucide="send"></i><span>Channel</span>
+        </a>
+        <a href="https://t.me/andromedaxsg" target="_blank" class="nav-pill">
+          <i data-lucide="users"></i><span>Group</span>
+        </a>
+        <a href="https://whatsapp.com/channel/0029VbCvACrHwXb3jsAMX30h" target="_blank" class="nav-pill accent">
+          <i data-lucide="message-circle"></i><span>WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="nav-status-pill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statSessions">0 sessions</span>
+      </div>
+
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu" onclick="toggleMenu()">
+        <span class="hbar hbar-top"></span>
+        <span class="hbar hbar-mid"></span>
+        <span class="hbar hbar-bot"></span>
+      </button>
+    </div>
+
+    <!-- Mobile dropdown -->
+    <div class="mobile-menu closed" id="mobileMenu">
+      <a href="https://t.me/andromedaxs" target="_blank" class="mobile-nav-link" onclick="closeMenu()">
+        <i data-lucide="send"></i><span>Telegram Channel</span>
+      </a>
+      <a href="https://t.me/andromedaxsg" target="_blank" class="mobile-nav-link" onclick="closeMenu()">
+        <i data-lucide="users"></i><span>Telegram Group</span>
+      </a>
+      <a href="https://whatsapp.com/channel/0029VbCvACrHwXb3jsAMX30h" target="_blank" class="mobile-nav-link accent" onclick="closeMenu()">
+        <i data-lucide="message-circle"></i><span>WhatsApp Channel</span>
+      </a>
+      <div class="mobile-divider"></div>
+      <div class="mobile-status">
+        <span class="status-dot" id="mobileStatusDot"></span>
+        <span id="mobileStatSessions">0 sessions active</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <div class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i data-lucide="wifi"></i>
+        <span>WhatsApp Pairing Panel</span>
+      </div>
+      <h1 class="hero-title">Connect Your<br /><span class="accent">WhatsApp</span></h1>
+      <p class="hero-sub">
+        <span id="typewriterText"></span><span class="typewriter-cursor">|</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- CHANNEL GATE CARD -->
+    <div class="glass-card" id="channelGateCard">
+      <div class="card-inner">
+        <div class="card-header">
+          <div class="card-icon"><i data-lucide="send"></i></div>
+          <div>
+            <div class="card-title">Before You Connect</div>
+            <div class="card-desc">Follow our channels to continue pairing</div>
+          </div>
+        </div>
+        <p class="gate-intro">To use Caelestia, join our community first. It only takes a second.</p>
+        <div class="gate-channels">
+          <a href="https://t.me/andromedaxs" target="_blank" class="gate-channel-btn tg">
+            <i data-lucide="send"></i>
+            <div><strong>Telegram Channel</strong><span>@andromedaxs</span></div>
+            <i data-lucide="external-link" class="gate-ext"></i>
+          </a>
+          <a href="https://t.me/andromedaxsg" target="_blank" class="gate-channel-btn tg-group">
+            <i data-lucide="users"></i>
+            <div><strong>Telegram Group</strong><span>@andromedaxsg</span></div>
+            <i data-lucide="external-link" class="gate-ext"></i>
+          </a>
+          <a href="https://whatsapp.com/channel/0029VbCvACrHwXb3jsAMX30h" target="_blank" class="gate-channel-btn wa">
+            <i data-lucide="message-circle"></i>
+            <div><strong>WhatsApp Channel</strong><span>Stay updated</span></div>
+            <i data-lucide="external-link" class="gate-ext"></i>
+          </a>
+        </div>
+        <button class="btn-gate-confirm" onclick="confirmChannelFollow()">
+          <i data-lucide="check-circle-2"></i>
+          <span>I've followed — Continue to Pair</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAIR CARD (hidden until gate passed) -->
+    <div class="glass-card" id="pairCard" style="display:none">
+      <div class="card-inner">
+        <div class="card-header">
+          <div class="card-icon"><i data-lucide="smartphone"></i></div>
+          <div>
+            <div class="card-title">Pair a Number</div>
+            <div class="card-desc">International format · no + or spaces</div>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-wrap">
+            <span class="input-prefix">+</span>
+            <input id="phoneInput" type="tel" placeholder="234 xxxxx"
+              autocomplete="off" spellcheck="false" maxlength="20" />
+          </div>
+          <button class="btn-primary" id="pairBtn" onclick="startPairing()">
+            <i data-lucide="key-round" class="btn-icon"></i>
+            <span class="btn-text">Get Code</span>
+            <i data-lucide="loader-2" class="btn-spinner hidden"></i>
+          </button>
+        </div>
+        <div id="pairStatus" class="pair-status hidden"></div>
+        <div id="codeBlock" class="code-block hidden">
+          <div class="code-label"><i data-lucide="hash"></i>Your pairing code</div>
+          <div class="code-display">
+            <div class="code-value" id="codeValue">————————</div>
+            <button class="btn-copy" id="copyBtn" onclick="copyCode()" title="Copy code">
+              <i data-lucide="copy" id="copyIcon"></i>
+              <i data-lucide="check" id="copyCheck" class="hidden"></i>
+            </button>
+          </div>
+          <div class="code-steps">
+            <div class="step"><span class="step-num">1</span><span>Open WhatsApp on your phone</span></div>
+            <div class="step"><span class="step-num">2</span><span>Tap <strong>⋮ → Linked Devices → Link a Device</strong></span></div>
+            <div class="step"><span class="step-num">3</span><span>Tap <strong>Link with phone number</strong> and enter the code above</span></div>
+          </div>
+          <div class="code-timer" id="codeTimer">
+            <i data-lucide="clock"></i>
+            <span>Waiting for WhatsApp confirmation…</span>
+          </div>
+        </div>
+        <div id="connectedBlock" class="connected-block hidden">
+          <div class="connected-row">
+            <div class="connected-icon"><i data-lucide="check-circle-2"></i></div>
+            <div class="connected-text">
+              <strong>Caelestia is now live 🌌</strong>
+              <span id="connectedPhone"></span>
+            </div>
+          </div>
+          <div class="live-notice">
+            <p>Follow our channels for updates — <em>if you don't it means you're chopped</em> 🙃</p>
+            <a href="https://whatsapp.com/channel/0029VbCvACrHwXb3jsAMX30h" target="_blank" class="live-channel-btn">
+              <i data-lucide="radio"></i> Follow Channel
+            </a>
+          </div>
+          <button class="btn-ghost" onclick="resetPairForm()">
+            <i data-lucide="plus"></i>Pair another
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sessions Card -->
+    <div class="glass-card">
+      <div class="card-inner">
+        <div class="card-header">
+          <div class="card-icon"><i data-lucide="activity"></i></div>
+          <div>
+            <div class="card-title">My Sessions</div>
+            <div class="card-desc">Numbers you paired on this device</div>
+          </div>
+          <button class="btn-ghost ml-auto" onclick="loadSessions()">
+            <i data-lucide="refresh-cw"></i>Refresh
+          </button>
+        </div>
+        <div id="sessionsList" class="sessions-list">
+          <div class="sessions-empty">
+            <i data-lucide="radio-tower"></i>
+            <span>No sessions yet — pair a number above</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="glass-card">
+      <div class="card-inner">
+        <div class="card-header">
+          <div class="card-icon"><i data-lucide="info"></i></div>
+          <div><div class="card-title">How It Works</div></div>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><span class="info-num">01</span><div><strong>Enter Number</strong><p>Your WhatsApp number with country code, no + prefix.</p></div></div>
+          <div class="info-item"><span class="info-num">02</span><div><strong>Get Code</strong><p>An 8-character code appears. Enter it in WhatsApp under Linked Devices.</p></div></div>
+          <div class="info-item"><span class="info-num">03</span><div><strong>Bot Goes Live</strong><p>Your number is paired. Send <code>.menu</code> in any WhatsApp chat.</p></div></div>
+          <div class="info-item"><span class="info-num">04</span><div><strong>Auto-Reconnect</strong><p>Sessions restore automatically on restart. No re-pairing needed.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><i data-lucide="zap"></i>Caelestia</div>
+      <div class="footer-divider"></div>
+      <div class="footer-dev">
+        <span class="footer-dev-label">Dev</span>
+        <span class="footer-dev-name">ҲЄƝ</span>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-credits">
+        <span class="credits-label">Credits</span>
+        <div class="credits-row">
+          <span style="color:#a78bfa">Zed</span>
+          <span class="credit-sep">·</span>
+          <span style="color:#60a5fa">Prime</span>
+          <span class="credit-sep">·</span>
+          <span style="color:#94a3b8">Lord Broken</span>
+          <span class="credit-sep">·</span>
+          <span style="color:#34d399">Ddex</span>
+          <span class="credit-sep">·</span>
+          <span class="credit-charmaine">Charmaine</span>
+          <span class="credit-sep">·</span>
+          <span style="color:#a3e635">50-Takeoff</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    lucide.createIcons();
+
+    var _menuOpen = false;
+    function toggleMenu() {
+      _menuOpen = !_menuOpen;
+      var btn = document.getElementById('hamburgerBtn');
+      var menu = document.getElementById('mobileMenu');
+      btn.classList.toggle('open', _menuOpen);
+      menu.classList.toggle('open', _menuOpen);
+      menu.classList.toggle('closed', !_menuOpen);
+    }
+    function closeMenu() {
+      _menuOpen = false;
+      var btn = document.getElementById('hamburgerBtn');
+      var menu = document.getElementById('mobileMenu');
+      btn.classList.remove('open');
+      menu.classList.remove('open');
+      menu.classList.add('closed');
+    }
+
+    // Close menu on outside click
+    document.addEventListener('click', function(e) {
+      var nav = document.getElementById('navbar');
+      if (_menuOpen && nav && !nav.contains(e.target)) closeMenu();
+    });
+
+    // Sync mobile status
+    var _origUpdateNavStatus = typeof updateNavStatus === 'function' ? updateNavStatus : null;
+    updateNavStatus = function(allSessions) {
+      if (_origUpdateNavStatus) _origUpdateNavStatus(allSessions);
+      var connected = allSessions.filter(function(s){ return s.status === 'connected'; }).length;
+      var mDot = document.getElementById('mobileStatusDot');
+      var mStat = document.getElementById('mobileStatSessions');
+      if (mDot) mDot.className = 'status-dot' + (connected > 0 ? ' online' : '');
+      if (mStat) mStat.textContent = connected + ' session' + (connected !== 1 ? 's' : '') + ' active';
+    };
+  </script>
+</body>
+</html>
